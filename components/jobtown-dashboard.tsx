@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { BriefcaseBusiness, ChevronDown, Clock3, MapPin, Plus, Search, Send, UserRound, X } from 'lucide-react'
 import { authClient } from '@/lib/auth-client'
