@@ -8,9 +8,16 @@ const jobs = [
   { id: '4', role: 'Operations Lead', company: 'Daybreak Coffee', location: 'Chicago, IL · Hybrid', details: 'Own the systems and rituals that help a beloved growing brand do its best work. You will improve day-to-day operations, support a growing team, and make sure the details behind every customer experience are cared for. We are looking for an organized, practical leader who enjoys making good systems better.' },
 ]
 
-export default async function JobDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function JobDetailsPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ role?: string; company?: string; location?: string; details?: string }> }) {
   const { id } = await params
-  const job = jobs.find((item) => item.id === id)
+  const query = await searchParams
+  const job = jobs.find((item) => item.id === id) ?? (query.role && query.company && query.location && query.details ? {
+    id,
+    role: query.role,
+    company: query.company,
+    location: query.location,
+    details: query.details,
+  } : undefined)
 
   if (!job) {
     return <main className="grid min-h-screen place-items-center bg-[#f7f7f4] p-6 text-[#1f2824]"><div className="text-center"><h1 className="text-3xl font-semibold">Role not found</h1><Link href="/" className="mt-5 inline-flex rounded-full bg-[#194d3b] px-5 py-3 text-sm font-semibold text-white">Back to jobs</Link></div></main>
