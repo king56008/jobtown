@@ -12,8 +12,16 @@ const trustedOrigins = [
   origin(process.env.VERCEL_PROJECT_PRODUCTION_URL),
 ].filter(Boolean) as string[]
 
+const databaseUrl = process.env.DATABASE_URL
+  ? (() => {
+      const url = new URL(process.env.DATABASE_URL)
+      url.searchParams.set('sslmode', 'verify-full')
+      return url.toString()
+    })()
+  : undefined
+
 export const auth = betterAuth({
-  database: new Pool({ connectionString: process.env.DATABASE_URL }),
+  database: new Pool({ connectionString: databaseUrl }),
   baseURL: process.env.BETTER_AUTH_URL || origin(process.env.VERCEL_PROJECT_PRODUCTION_URL) || origin(process.env.VERCEL_URL) || process.env.V0_RUNTIME_URL,
   trustedOrigins,
   emailAndPassword: { enabled: true, minPasswordLength: 12 },
