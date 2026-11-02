@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   const location = typeof body.location === 'string' ? body.location.trim() : ''
   const details = typeof body.details === 'string' ? body.details.trim() : ''
   const applyUrl = typeof body.applyUrl === 'string' ? body.applyUrl.trim() : null
-  if (!role || !company || !location || !details || details.length > 3000) return NextResponse.json({ error: 'Please complete all fields. Details must be 3,000 characters or fewer.' }, { status: 400 })
+  if (!role || !company || !location || details.length > 3000) return NextResponse.json({ error: 'Please complete the company, role, and location fields. Details must be 3,000 characters or fewer.' }, { status: 400 })
 
   const now = new Date()
   const [job] = await db.insert(jobs).values({ id: crypto.randomUUID(), role, company, location, details, applyUrl, createdAt: now, expiresAt: new Date(now.getTime() + 1000 * 60 * 60 * 24 * 60), userId: session.user.id }).returning()
