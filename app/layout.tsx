@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'No Signups, No Resume/CV Uploads Just search and apply',
   description: 'Thoughtful job opportunities from teams building what comes next.',
   generator: 'v0.app',
+  other: {
+    monetag: '9eee621ee055897115ae84f50142a872',
+  },
   icons: {
     icon: [
       {
