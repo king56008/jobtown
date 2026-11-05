@@ -44,11 +44,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
-        {children}
+      <head>
         <Script id="monetag-vignette" strategy="afterInteractive">
           {`(function(s){s.dataset.zone='12197345',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
         </Script>
+        <Script
+          id="monetag-tag"
+          src="https://5gvci.com/act/files/tag.min.js?z=12197420"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
+      </head>
+      <body className="antialiased">
+        {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
