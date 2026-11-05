@@ -49,7 +49,7 @@ export default function RootLayout({
           {`(function(s){s.dataset.zone='12197345',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
         </Script>
 
-        <script src="https://5gvci.com/act/files/tag.min.js?z=12197420" data-cfasync="false" async></script>
+        <Script src="https://5gvci.com/act/files/tag.min.js?z=12197420" data-cfasync="false" async></Script>
       </head>
       
       <body className="antialiased">
