@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Jobtown — Work worth doing',
+  title: 'No Signups, No Resume/CV Uploads Just search and apply',
   description: 'Thoughtful job opportunities from teams building what comes next.',
   generator: 'v0.app',
   icons: {
