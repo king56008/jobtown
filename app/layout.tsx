@@ -50,8 +50,14 @@ export default function RootLayout({
               <Script id="monetag-vignette" strategy="afterInteractive">
           {`(function(s){s.dataset.zone='12197345',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
         </Script>
+        <Script
+  id="monetag-tag"
+  strategy="afterInteractive"
+  src="https://5gvci.com/act/files/tag.min.js?z=12197420"
+  data-cfasync="false"
+  defer
+/>
       
-              <Script src="https://5gvci.com/act/files/tag.min.js?z=12197420" id="monetag-tag" strategy="afterInteractive"  data-cfasync="false />
       
       <body className="antialiased">
         {children}
