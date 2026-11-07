@@ -47,15 +47,6 @@ export default function RootLayout({
       <head>
       <script src="https://quge5.com/88/tag.min.js" data-zone="306243" async data-cfasync="false"></script>
       </head>
-          <Script>(function(s){s.dataset.zone='12198155',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</Script>
-      
-        <Script
-  id="monetag-tag"
-  strategy="afterInteractive"
-  src="https://5gvci.com/act/files/tag.min.js?z=12197420"
-  data-cfasync="false"
-  defer
-/>
       
       
       <body className="antialiased">
