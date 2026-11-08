@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1183871118912773"   crossOrigin="anonymous"></script>
       <script src="https://quge5.com/88/tag.min.js" data-zone="306243" async data-cfasync="false"></script>
