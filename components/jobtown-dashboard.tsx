@@ -20,7 +20,11 @@ export default function JobtownDashboard({ jobs }: Props) {
   const [form, setForm] = useState({ company: '', role: '', location: '', details: '', applyUrl: '' })
   const [jobNotice, setJobNotice] = useState<string | null>(null)
   const [notificationEnabled, setNotificationEnabled] = useState(false)
-  const filteredJobs = useMemo(() => jobs.filter((job) => job.role.toLowerCase().includes(query.toLowerCase())), [jobs, query])
+  const filteredJobs = useMemo(() => {
+    const searchTerm = query.trim().toLocaleLowerCase()
+    if (!searchTerm) return jobs
+    return jobs.filter((job) => `${job.role} ${job.company} ${job.location}`.toLocaleLowerCase().includes(searchTerm))
+  }, [jobs, query])
 
   useEffect(() => {
     let firstCheck = true
