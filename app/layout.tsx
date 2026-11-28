@@ -5,7 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'No Signups, No Resume/CV Uploads Just search and apply',
-  description: 'Thoughtful job opportunities from teams building what comes next.',
+  description: 'Providing you with early opportunities for Remote-Jobs both local and international, Trainings,and AI tools that actually save your time.',
   generator: 'v0.app',
   other: {
     monetag: '9eee621ee055897115ae84f50142a872',
