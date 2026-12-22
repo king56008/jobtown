@@ -4,8 +4,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'No Signups, No Resume/CV Uploads Just search and apply',
-  description: 'Providing you with early opportunities for Remote-Jobs both local and international, Trainings,and AI tools that actually save your time.',
+  title: 'Jobtown | Remote Jobs & AI Marketplace',
+  description: 'Find remote job opportunities and explore curated AI tools from the Jobtown affiliate marketplace.',
   generator: 'v0.app',
   other: {
     monetag: '9eee621ee055897115ae84f50142a872',
@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="bg-background" suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="m_0SiD1kaOgGVNMX5RiVPGtu10jQ19Rfiuzcs9XoYYs" />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1183871118912773"   crossOrigin="anonymous"></script>
