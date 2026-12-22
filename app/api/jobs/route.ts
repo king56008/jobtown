@@ -1,15 +1,19 @@
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { jobs } from '@/lib/db/schema'
-import { asc, gt, lte } from 'drizzle-orm'
+import { asc, gt } from 'drizzle-orm'
 import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 
 export async function GET() {
   const now = new Date()
-  await db.delete(jobs).where(lte(jobs.expiresAt, now))
-  const rows = await db.select().from(jobs).where(gt(jobs.expiresAt, now)).orderBy(asc(jobs.createdAt))
-  return NextResponse.json(rows)
+
+  try {
+    const rows = await db.select().from(jobs).where(gt(jobs.expiresAt, now)).orderBy(asc(jobs.createdAt))
+    return NextResponse.json(rows)
+  } catch {
+    return NextResponse.json({ error: 'Job listings are temporarily unavailable.' }, { status: 503 })
+  }
 }
 
 export async function POST(request: Request) {
