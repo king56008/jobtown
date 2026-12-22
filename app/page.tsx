@@ -12,8 +12,7 @@ export default async function Home() {
 
   try {
     rows = await db.select().from(jobs).where(gt(jobs.expiresAt, now)).orderBy(desc(jobs.createdAt))
-  } catch (error) {
-    console.error('Failed to load job listings', error)
+  } catch {
     jobsUnavailable = true
   }
 
